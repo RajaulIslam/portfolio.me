@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useRef, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Download, ArrowRight, Mail, MapPin } from "lucide-react"
@@ -8,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Typewriter } from "@/components/typewriter"
 import { HeroParticles } from "@/components/hero-particles"
-import { HeroBackground } from "@/components/hero-background"
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -76,8 +76,18 @@ export function HeroSection() {
       id="home"
       className="relative min-h-screen flex items-center pt-16 overflow-hidden"
     >
-      {/* Background (revealed by spotlight) */}
-      <HeroBackground />
+      {/* Background image (revealed by spotlight) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <Image
+          src="/banner.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+      </div>
       <HeroParticles />
 
       {/* Warm gold glow around the spotlight */}
