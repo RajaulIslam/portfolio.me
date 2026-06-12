@@ -2,18 +2,20 @@
 
 import { useRef, useEffect } from "react"
 import { motion } from "framer-motion"
-import Image from "next/image"
 import { Download, ArrowRight, Mail, MapPin } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/social-icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Typewriter } from "@/components/typewriter"
 import { HeroParticles } from "@/components/hero-particles"
+import { HeroBackground } from "@/components/hero-background"
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
-  const cursorRef = useRef({ x: -999, y: -999 })
+  const glowRef = useRef<HTMLDivElement>(null)
+  const targetRef = useRef({ x: -999, y: -999 })
+  const currentRef = useRef({ x: -999, y: -999 })
   const rafRef = useRef(0)
   const isMobile = useRef(false)
   const reducedMotion = useRef(false)
@@ -23,26 +25,38 @@ export function HeroSection() {
     reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (isMobile.current || reducedMotion.current) return
 
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+
     const update = () => {
-      const el = overlayRef.current
-      if (!el) return
-      const { x, y } = cursorRef.current
-      el.style.setProperty("--mx", `${x}px`)
-      el.style.setProperty("--my", `${y}px`)
+      const overlay = overlayRef.current
+      const glow = glowRef.current
+
+      currentRef.current.x = lerp(currentRef.current.x, targetRef.current.x, 0.12)
+      currentRef.current.y = lerp(currentRef.current.y, targetRef.current.y, 0.12)
+
+      if (overlay) {
+        overlay.style.setProperty("--mx", `${currentRef.current.x}px`)
+        overlay.style.setProperty("--my", `${currentRef.current.y}px`)
+      }
+      if (glow) {
+        glow.style.setProperty("--mx", `${currentRef.current.x}px`)
+        glow.style.setProperty("--my", `${currentRef.current.y}px`)
+      }
+
       rafRef.current = requestAnimationFrame(update)
     }
 
     const handleMove = (e: MouseEvent) => {
       const rect = sectionRef.current?.getBoundingClientRect()
       if (!rect) return
-      cursorRef.current = {
+      targetRef.current = {
         x: e.clientX - rect.left,
         y: e.clientY - rect.top,
       }
     }
 
     const handleLeave = () => {
-      cursorRef.current = { x: -999, y: -999 }
+      targetRef.current = { x: -999, y: -999 }
     }
 
     document.addEventListener("mousemove", handleMove, { passive: true })
@@ -62,19 +76,16 @@ export function HeroSection() {
       id="home"
       className="relative min-h-screen flex items-center pt-16 overflow-hidden"
     >
-      {/* Background image (revealed by spotlight) */}
-      <div className="absolute inset-0 pointer-events-none">
-        <Image
-          src="/banner.png"
-          alt=""
-          fill
-          className="object-cover"
-          preload
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
-      </div>
+      {/* Background (revealed by spotlight) */}
+      <HeroBackground />
       <HeroParticles />
+
+      {/* Warm gold glow around the spotlight */}
+      <div
+        ref={glowRef}
+        className="hero-spotlight-glow"
+        aria-hidden="true"
+      />
 
       {/* Dark overlay with spotlight mask */}
       <div

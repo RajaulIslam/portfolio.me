@@ -126,25 +126,47 @@ html {
   pointer-events: none;
 }
 
-/* DARK MODE: Flashlight reveal effect */
+.hero-spotlight-glow {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  left: var(--mx, -999px);
+  top: var(--my, -999px);
+  background: radial-gradient(
+    circle 140px at center,
+    rgba(212, 168, 67, 0.12) 0%,
+    rgba(212, 168, 67, 0.06) 30%,
+    rgba(212, 168, 67, 0.02) 55%,
+    transparent 70%
+  );
+  will-change: left, top;
+}
+
+/* DARK MODE: Spotlight reveal effect */
 .dark .hero-spotlight-overlay {
   will-change: mask-position, -webkit-mask-position;
-  background: rgba(11, 17, 33, 0.88);
+  background: rgba(6, 11, 24, 0.92);
   mask-image: radial-gradient(
-    circle 300px at var(--mx, -999px) var(--my, -999px),
+    circle 220px at var(--mx, -999px) var(--my, -999px),
     transparent 0%,
-    rgba(0, 0, 0, 0.02) 25%,
-    rgba(0, 0, 0, 0.08) 35%,
-    rgba(0, 0, 0, 0.22) 48%,
-    black 65%
+    rgba(0, 0, 0, 0.01) 20%,
+    rgba(0, 0, 0, 0.04) 35%,
+    rgba(0, 0, 0, 0.12) 48%,
+    rgba(0, 0, 0, 0.28) 58%,
+    black 70%
   );
   -webkit-mask-image: radial-gradient(
-    circle 300px at var(--mx, -999px) var(--my, -999px),
+    circle 220px at var(--mx, -999px) var(--my, -999px),
     transparent 0%,
-    rgba(0, 0, 0, 0.02) 25%,
-    rgba(0, 0, 0, 0.08) 35%,
-    rgba(0, 0, 0, 0.22) 48%,
-    black 65%
+    rgba(0, 0, 0, 0.01) 20%,
+    rgba(0, 0, 0, 0.04) 35%,
+    rgba(0, 0, 0, 0.12) 48%,
+    rgba(0, 0, 0, 0.28) 58%,
+    black 70%
   );
 }
 
@@ -162,25 +184,36 @@ html {
   -webkit-mask: none;
 }
 
+:root:not(.dark) .hero-spotlight-glow {
+  display: none;
+}
+
 /* Tablet */
 @media (max-width: 1024px) {
   .dark .hero-spotlight-overlay {
     mask-image: radial-gradient(
-      circle 200px at var(--mx, -999px) var(--my, -999px),
+      circle 160px at var(--mx, -999px) var(--my, -999px),
       transparent 0%,
-      rgba(0, 0, 0, 0.02) 25%,
-      rgba(0, 0, 0, 0.08) 35%,
-      rgba(0, 0, 0, 0.22) 48%,
-      black 65%
+      rgba(0, 0, 0, 0.01) 20%,
+      rgba(0, 0, 0, 0.04) 35%,
+      rgba(0, 0, 0, 0.12) 48%,
+      rgba(0, 0, 0, 0.28) 58%,
+      black 70%
     );
     -webkit-mask-image: radial-gradient(
-      circle 200px at var(--mx, -999px) var(--my, -999px),
+      circle 160px at var(--mx, -999px) var(--my, -999px),
       transparent 0%,
-      rgba(0, 0, 0, 0.02) 25%,
-      rgba(0, 0, 0, 0.08) 35%,
-      rgba(0, 0, 0, 0.22) 48%,
-      black 65%
+      rgba(0, 0, 0, 0.01) 20%,
+      rgba(0, 0, 0, 0.04) 35%,
+      rgba(0, 0, 0, 0.12) 48%,
+      rgba(0, 0, 0, 0.28) 58%,
+      black 70%
     );
+  }
+
+  .dark .hero-spotlight-glow {
+    width: 220px;
+    height: 220px;
   }
 
   :root:not(.dark) .hero-spotlight-overlay {
@@ -194,15 +227,19 @@ html {
   }
 }
 
-/* Mobile: static gradient, no cursor tracking */
+/* Mobile: static overlay, no cursor tracking */
 @media (pointer: coarse) {
   .hero-spotlight-overlay {
     mask: none;
     -webkit-mask: none;
   }
 
+  .hero-spotlight-glow {
+    display: none;
+  }
+
   .dark .hero-spotlight-overlay {
-    background: linear-gradient(180deg, rgba(11, 17, 33, 0.55) 0%, rgba(11, 17, 33, 0.3) 100%);
+    background: rgba(6, 11, 24, 0.92);
   }
 
   :root:not(.dark) .hero-spotlight-overlay {
@@ -212,8 +249,12 @@ html {
 
 /* Reduced motion: static overlay */
 @media (prefers-reduced-motion: reduce) {
+  .hero-spotlight-glow {
+    display: none;
+  }
+
   .dark .hero-spotlight-overlay {
-    background: rgba(11, 17, 33, 0.88);
+    background: rgba(6, 11, 24, 0.92);
     mask: none;
     -webkit-mask: none;
   }
