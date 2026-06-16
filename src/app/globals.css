@@ -130,58 +130,53 @@ html {
   position: absolute;
   z-index: 4;
   pointer-events: none;
-  width: 280px;
-  height: 280px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   left: var(--mx, -999px);
   top: var(--my, -999px);
   background: radial-gradient(
-    circle 140px at center,
-    rgba(212, 168, 67, 0.12) 0%,
-    rgba(212, 168, 67, 0.06) 30%,
-    rgba(212, 168, 67, 0.02) 55%,
-    transparent 70%
+    circle 220px at center,
+    rgba(255, 220, 100, 0.15) 0%,
+    rgba(212, 168, 67, 0.07) 15%,
+    rgba(212, 168, 67, 0.03) 30%,
+    transparent 55%
   );
   will-change: left, top;
 }
 
-/* DARK MODE: Spotlight reveal effect */
+/* DARK MODE: Pure black overlay with real flashlight beam mask */
 .dark .hero-spotlight-overlay {
+  background: #000000;
   will-change: mask-position, -webkit-mask-position;
-  background: rgba(6, 11, 24, 0.92);
   mask-image: radial-gradient(
-    circle 220px at var(--mx, -999px) var(--my, -999px),
+    circle 230px at var(--mx, -999px) var(--my, -999px),
     transparent 0%,
-    rgba(0, 0, 0, 0.01) 20%,
-    rgba(0, 0, 0, 0.04) 35%,
-    rgba(0, 0, 0, 0.12) 48%,
-    rgba(0, 0, 0, 0.28) 58%,
-    black 70%
+    transparent 28%,
+    rgba(0, 0, 0, 0.04) 36%,
+    rgba(0, 0, 0, 0.12) 43%,
+    rgba(0, 0, 0, 0.28) 49%,
+    rgba(0, 0, 0, 0.55) 54%,
+    rgba(0, 0, 0, 0.82) 57%,
+    black 60%
   );
   -webkit-mask-image: radial-gradient(
-    circle 220px at var(--mx, -999px) var(--my, -999px),
+    circle 230px at var(--mx, -999px) var(--my, -999px),
     transparent 0%,
-    rgba(0, 0, 0, 0.01) 20%,
-    rgba(0, 0, 0, 0.04) 35%,
-    rgba(0, 0, 0, 0.12) 48%,
-    rgba(0, 0, 0, 0.28) 58%,
-    black 70%
+    transparent 28%,
+    rgba(0, 0, 0, 0.04) 36%,
+    rgba(0, 0, 0, 0.12) 43%,
+    rgba(0, 0, 0, 0.28) 49%,
+    rgba(0, 0, 0, 0.55) 54%,
+    rgba(0, 0, 0, 0.82) 57%,
+    black 60%
   );
 }
 
-/* LIGHT MODE: Warm amber glow */
+/* LIGHT MODE: Solid white overlay, no spotlight */
 :root:not(.dark) .hero-spotlight-overlay {
-  will-change: background;
-  background: radial-gradient(
-    circle 500px at var(--mx, -999px) var(--my, -999px),
-    rgba(255, 220, 120, 0.15) 0%,
-    rgba(255, 215, 100, 0.06) 30%,
-    rgba(255, 210, 90, 0.02) 50%,
-    transparent 65%
-  );
-  mask: none;
-  -webkit-mask: none;
+  background: #ffffff;
 }
 
 :root:not(.dark) .hero-spotlight-glow {
@@ -194,36 +189,30 @@ html {
     mask-image: radial-gradient(
       circle 160px at var(--mx, -999px) var(--my, -999px),
       transparent 0%,
-      rgba(0, 0, 0, 0.01) 20%,
-      rgba(0, 0, 0, 0.04) 35%,
-      rgba(0, 0, 0, 0.12) 48%,
-      rgba(0, 0, 0, 0.28) 58%,
-      black 70%
+      transparent 28%,
+      rgba(0, 0, 0, 0.04) 36%,
+      rgba(0, 0, 0, 0.12) 43%,
+      rgba(0, 0, 0, 0.28) 49%,
+      rgba(0, 0, 0, 0.55) 54%,
+      rgba(0, 0, 0, 0.82) 57%,
+      black 60%
     );
     -webkit-mask-image: radial-gradient(
       circle 160px at var(--mx, -999px) var(--my, -999px),
       transparent 0%,
-      rgba(0, 0, 0, 0.01) 20%,
-      rgba(0, 0, 0, 0.04) 35%,
-      rgba(0, 0, 0, 0.12) 48%,
-      rgba(0, 0, 0, 0.28) 58%,
-      black 70%
+      transparent 28%,
+      rgba(0, 0, 0, 0.04) 36%,
+      rgba(0, 0, 0, 0.12) 43%,
+      rgba(0, 0, 0, 0.28) 49%,
+      rgba(0, 0, 0, 0.55) 54%,
+      rgba(0, 0, 0, 0.82) 57%,
+      black 60%
     );
   }
 
   .dark .hero-spotlight-glow {
-    width: 220px;
-    height: 220px;
-  }
-
-  :root:not(.dark) .hero-spotlight-overlay {
-    background: radial-gradient(
-      circle 350px at var(--mx, -999px) var(--my, -999px),
-      rgba(255, 220, 120, 0.15) 0%,
-      rgba(255, 215, 100, 0.06) 30%,
-      rgba(255, 210, 90, 0.02) 50%,
-      transparent 65%
-    );
+    width: 360px;
+    height: 360px;
   }
 }
 
@@ -239,11 +228,11 @@ html {
   }
 
   .dark .hero-spotlight-overlay {
-    background: rgba(6, 11, 24, 0.92);
+    background: #000000;
   }
 
   :root:not(.dark) .hero-spotlight-overlay {
-    background: linear-gradient(180deg, rgba(255, 220, 120, 0.06) 0%, transparent 100%);
+    background: #ffffff;
   }
 }
 
@@ -254,13 +243,15 @@ html {
   }
 
   .dark .hero-spotlight-overlay {
-    background: rgba(6, 11, 24, 0.92);
+    background: #000000;
     mask: none;
     -webkit-mask: none;
   }
 
   :root:not(.dark) .hero-spotlight-overlay {
-    background: transparent;
+    background: #ffffff;
+    mask: none;
+    -webkit-mask: none;
   }
 }
 

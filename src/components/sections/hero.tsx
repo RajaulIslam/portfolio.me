@@ -79,14 +79,13 @@ export function HeroSection() {
       {/* Background image (revealed by spotlight) */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
-          src="/banner.png"
+          src="/hero-bg.png"
           alt=""
           fill
           className="object-cover"
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
       </div>
       <HeroParticles />
 
